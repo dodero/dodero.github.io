@@ -912,6 +912,32 @@
           "name": "ia-docencia-innovacion-disrupcion"
         }
       ]
+    },
+    {
+      "id": "eventos-50-aniversario-informatica-uca-2026",
+      "owner": "dodero",
+      "repo": "eventos",
+      "private": true,
+      "token_env": "DODERO_PUBLISH_TOKEN",
+      "ref": "main",
+      "title": "50 años de Informática. ¿Y ahora qué?",
+      "description": "Charla de 15 minutos sobre la historia, el futuro y la Ingeniería Informática en tiempos de inteligencia artificial.",
+      "icon": "🎓",
+      "event": "50º Aniversario de los estudios universitarios de Informática en la UCA",
+      "year": "2026",
+      "tags": ["50-aniversario", "uca", "informatica", "ingenieria-informatica", "ia", "slides"],
+      "builder": "marp",
+      "formats": ["html", "pdf"],
+      "theme": "events/50-aniversario-informatica-uca-2026/assets/styles/uca50.css",
+      "dependencies": [
+        "@marp-team/marp-core"
+      ],
+      "sources": [
+        {
+          "path": "events/50-aniversario-informatica-uca-2026/slides/src/50-aniversario-informatica-uca.md",
+          "name": "50-aniversario-informatica-uca"
+        }
+      ]
     }
   ]
 }
