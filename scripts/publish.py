@@ -112,14 +112,15 @@ def install_python_dependencies(repo_dir: Path, dependencies: list[str]) -> None
     run([sys.executable, "-m", "pip", "install", *dependencies], repo_dir)
 
 
-def sanitize_html(path: Path) -> None:
+def sanitize_html(path: Path, preserve_speaker_notes: bool = False) -> None:
     content = path.read_text(encoding="utf-8", errors="replace")
     sanitized = re.sub(r"<!--[\s\S]*?-->", "", content)
-    sanitized = remove_html_elements_by_class(sanitized, "bespoke-marp-note")
+    if not preserve_speaker_notes:
+        sanitized = remove_html_elements_by_class(sanitized, "bespoke-marp-note")
     path.write_text(sanitized, encoding="utf-8")
     if "<!--" in sanitized:
         raise SystemExit(f"HTML comment remains after sanitization: {path}")
-    if html_div_with_class_pattern("bespoke-marp-note").search(sanitized):
+    if not preserve_speaker_notes and html_div_with_class_pattern("bespoke-marp-note").search(sanitized):
         raise SystemExit(f"Marp presenter note remains after sanitization: {path}")
 
 
@@ -245,7 +246,7 @@ def run_marp(repository: dict, source_file: Path, html_path: Path, pdf_path: Pat
         command_base += ["--theme", str(theme_path)]
     if "html" in formats:
         run([*command_base, "--html", str(source_file), "-o", str(html_path)], repo_dir)
-        sanitize_html(html_path)
+        sanitize_html(html_path, preserve_speaker_notes=repository.get("publish_speaker_notes", False))
         copy_local_assets(html_path, source_file, repo_dir)
     if "pdf" in formats:
         command = [*command_base, "--pdf", "--html", str(source_file)]

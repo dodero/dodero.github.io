@@ -928,6 +928,7 @@
       "tags": ["50-aniversario", "uca", "informatica", "ingenieria-informatica", "ia", "slides"],
       "builder": "marp",
       "formats": ["html", "pdf"],
+      "publish_speaker_notes": true,
       "theme": "events/50-aniversario-informatica-uca-2026/assets/styles/uca50.css",
       "dependencies": [
         "@marp-team/marp-core"
